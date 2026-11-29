@@ -4,7 +4,6 @@
  * Shows the registration form and sends the data to AccountManager.
  */
 require_once __DIR__ . '/Page.php';
-require_once __DIR__ . '/../control/AccountManager.php';
 
 class RegisterPage
 {
@@ -17,9 +16,7 @@ class RegisterPage
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors = Page::checkCsrf() ? $manager->register($_POST) : ['Session expired, please try again.'];
             if (empty($errors)) {
-                $_SESSION['flash'] = 'Your account was created. You can log in now.';
-                header('Location: index.php?page=login');
-                exit;
+                Page::go('index.php?page=login', 'Your account was created. Log in, then take the placement quiz to check your level.');
             }
         }
         $this->show($errors, $old);
@@ -27,13 +24,13 @@ class RegisterPage
 
     private function show(array $errors, array $old): void
     {
-        Page::header('Register');
+        Page::header('Register', 'register');
         $v = fn($k) => Page::e($old[$k] ?? '');
         echo '<section class="card form">';
         echo '<h1>Create your account</h1><p class="muted">Tell us your level and we will suggest projects for you.</p>';
         Page::messages($errors);
         echo '<form method="post" action="index.php?page=register">';
-        echo '<input type="hidden" name="csrf" value="' . Page::csrfToken() . '">';
+        echo Page::csrfField();
         echo '<label>Full name<input name="full_name" value="' . $v('full_name') . '" required></label>';
         echo '<label>Email<input type="email" name="email" value="' . $v('email') . '" required></label>';
         echo '<label>Major<input name="major" placeholder="e.g. Mobile Computing" value="' . $v('major') . '" required></label>';
@@ -43,7 +40,7 @@ class RegisterPage
             echo '<option' . $sel . '>' . $level . '</option>';
         }
         echo '</select></label>';
-        echo '<label>Password<input type="password" name="password" minlength="8" required></label>';
+        echo '<label>Password<input type="password" name="password" minlength="8" required><small class="muted">At least 8 characters with letters and numbers.</small></label>';
         echo '<label>Confirm password<input type="password" name="confirm_password" minlength="8" required></label>';
         echo '<button class="btn" type="submit">Register</button>';
         echo '</form><p class="muted center">Already have an account? <a href="index.php?page=login">Log in</a></p></section>';

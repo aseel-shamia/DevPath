@@ -29,7 +29,7 @@ class StudentProject
     public static function findByStudent(int $studentId): array
     {
         $stmt = Database::getConnection()->prepare(
-            'SELECT p.id AS project_id, p.title, p.level, sp.status, sp.chosen_at,
+            'SELECT p.id AS project_id, p.title, p.level, p.technologies, sp.status, sp.chosen_at, sp.github_link,
                     (SELECT COUNT(*) FROM project_steps ps WHERE ps.project_id = p.id) AS total_steps,
                     (SELECT COUNT(*) FROM student_steps ss JOIN project_steps ps ON ps.id = ss.step_id
                       WHERE ss.student_id = sp.student_id AND ps.project_id = p.id) AS done_steps
@@ -75,6 +75,14 @@ class StudentProject
         }
         $done = count(self::doneStepIds($studentId, $projectId));
         return (int) round($done * 100 / $total);
+    }
+
+    /** Saves the GitHub link of the student's work on this project. */
+    public static function setGithubLink(int $studentId, int $projectId, string $link): void
+    {
+        $stmt = Database::getConnection()->prepare(
+            'UPDATE student_projects SET github_link = ? WHERE student_id = ? AND project_id = ?');
+        $stmt->execute([$link, $studentId, $projectId]);
     }
 
     /** Changes the status of the project (In Progress / Completed). */

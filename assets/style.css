@@ -27,3 +27,16 @@ input, select { width: 100%; padding: 10px 12px; margin-top: 6px; border: 1px so
 table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eef0f5; }
 .tag { background: #eef2ff; color: #3b5bdb; padding: 2px 8px; border-radius: 6px; font-size: 13px; }
 footer { text-align: center; color: #9aa1b1; font-size: 13px; padding: 24px; }
+
+/* progress (Track Progress use case) */
+.progress-head { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.bar { height: 14px; background: #eef0f5; border-radius: 10px; overflow: hidden; }
+.bar div { height: 100%; background: #3b5bdb; border-radius: 10px; transition: width .3s; }
+.bar.mini { display: inline-block; width: 90px; height: 8px; vertical-align: middle; }
+.tag.ok { background: #e7f6ec; color: #1d6b35; }
+.steps { list-style: none; padding: 0; margin: 0; }
+.steps li { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid #eef0f5; }
+.steps li p { margin: 4px 0 0; }
+.steps li.done b { color: #6b7280; text-decoration: line-through; }
+.check { width: 26px; height: 26px; border: 2px solid #3b5bdb; border-radius: 6px; background: #fff; color: #fff; cursor: pointer; font-size: 16px; line-height: 1; flex-shrink: 0; }
+.steps li.done .check { background: #3b5bdb; }

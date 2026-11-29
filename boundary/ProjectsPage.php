@@ -30,10 +30,17 @@ class ProjectsPage
 
         $mine = $manager->getMyProjects($student);
         if (!empty($mine)) {
-            echo '<section class="card"><h2>My projects</h2><table><tr><th>Project</th><th>Level</th><th>Status</th><th>Chosen on</th></tr>';
+            echo '<section class="card"><h2>My projects</h2><p class="muted small">Click a project to open its steps.</p>';
+            echo '<table><tr><th>Project</th><th>Level</th><th>Progress</th><th>Status</th><th>Chosen on</th></tr>';
             foreach ($mine as $row) {
-                echo '<tr><td>' . Page::e($row['title']) . '</td><td>' . Page::e($row['level']) . '</td><td><span class="tag">'
-                    . Page::e($row['status']) . '</span></td><td>' . Page::e(substr($row['chosen_at'], 0, 10)) . '</td></tr>';
+                $total = (int) $row['total_steps'];
+                $pct = $total > 0 ? (int) round($row['done_steps'] * 100 / $total) : 0;
+                $tagClass = $row['status'] === 'Completed' ? 'tag ok' : 'tag';
+                echo '<tr><td><a href="index.php?page=progress&project=' . (int) $row['project_id'] . '">' . Page::e($row['title']) . '</a></td>'
+                    . '<td>' . Page::e($row['level']) . '</td>'
+                    . '<td><div class="bar mini"><div style="width:' . $pct . '%"></div></div> ' . $pct . '%</td>'
+                    . '<td><span class="' . $tagClass . '">' . Page::e($row['status']) . '</span></td>'
+                    . '<td>' . Page::e(substr($row['chosen_at'], 0, 10)) . '</td></tr>';
             }
             echo '</table></section>';
         }

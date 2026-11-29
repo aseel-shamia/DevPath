@@ -9,6 +9,7 @@ session_start();
 require_once __DIR__ . '/boundary/RegisterPage.php';
 require_once __DIR__ . '/boundary/LoginPage.php';
 require_once __DIR__ . '/boundary/ProjectsPage.php';
+require_once __DIR__ . '/boundary/ProgressPage.php';
 
 $page = $_GET['page'] ?? 'login';
 
@@ -18,6 +19,9 @@ switch ($page) {
         break;
     case 'projects':
         (new ProjectsPage())->handle();
+        break;
+    case 'progress':
+        (new ProgressPage())->handle();
         break;
     case 'logout':
         (new AccountManager())->logout();

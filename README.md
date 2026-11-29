@@ -15,6 +15,7 @@ This repository is the implementation part of the Software Engineering course
 1. **Register** – a new student creates an account (name, email, major, skill level, password).
 2. **Log In** – the student logs in with email and password.
 3. **Choose Project** – the student sees projects recommended for his/her level and chooses one.
+4. **Track Progress** – the student opens a chosen project, marks its roadmap steps as done and sees the progress bar; when all steps are done the project becomes *Completed*.
 
 ## Technologies
 
@@ -31,13 +32,16 @@ devpath/
 │   ├── Page.php
 │   ├── RegisterPage.php
 │   ├── LoginPage.php
-│   └── ProjectsPage.php
+│   ├── ProjectsPage.php
+│   └── ProgressPage.php
 ├── control/             # Control (Manager) classes – the use case logic
 │   ├── AccountManager.php
-│   └── ProjectManager.php
+│   ├── ProjectManager.php
+│   └── ProgressManager.php
 ├── entity/              # Entity classes – the data
 │   ├── Student.php
 │   ├── Project.php
+│   ├── ProjectStep.php
 │   └── StudentProject.php
 ├── data/
 │   └── Database.php     # database connection + tables + sample projects
@@ -55,6 +59,6 @@ devpath/
    ```
 
 3. Open `http://localhost:8000` in the browser.
-4. Click **Register**, create an account, then log in and choose a project.
+4. Click **Register**, create an account, log in, choose a project, then click it in *My projects* to follow its steps.
 
 The database file `data/devpath.sqlite` is created automatically.
